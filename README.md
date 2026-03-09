@@ -154,6 +154,21 @@ require('overleaf').setup({
   -- Path to Node.js binary (default: 'node')
   node_path = 'node',
 
+  -- PDF viewer command. If set, the viewer is launched in a split
+  -- terminal (useful for TUI viewers such as `tdf`/`zathura`). Neovim will
+  -- automatically add `++close` to the `:terminal` command so the buffer
+  -- is closed when the viewer exits. Leave `nil` to use the platform
+  -- default launcher (`open`, `xdg-open`, etc.).
+  --
+  -- Example:
+  --   pdf_viewer = 'tdf'
+  --
+  pdf_viewer = nil,
+
+  -- Directory where downloaded PDFs are written before opening (default:
+  -- system temporary directory).
+  pdf_dir = nil,
+
   -- Log level: 'debug', 'info', 'warn', 'error' (default: 'info')
   log_level = 'info',
 
@@ -161,6 +176,10 @@ require('overleaf').setup({
   keys = true,
 })
 ```
+
+> **Tip:** if you prefer an external viewer (not running inside Neovim),
+> keep `pdf_viewer` unset so the OS launcher is used.
+
 
 ## Workflow
 

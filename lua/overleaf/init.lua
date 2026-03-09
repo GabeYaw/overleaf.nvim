@@ -12,7 +12,9 @@ local function open_file(file_path)
   local viewer = config.get().pdf_viewer
   if viewer then
     -- User-configured viewer: open in terminal split (supports TUI viewers like tdf)
-    vim.cmd('split | terminal ' .. vim.fn.shellescape(viewer) .. ' ' .. vim.fn.shellescape(file_path))
+    -- `++close` ensures the terminal buffer is automatically closed when the
+    -- viewer exits, avoiding leftover "[Process exited 0]" windows.
+    vim.cmd('split | terminal ++close ' .. vim.fn.shellescape(viewer) .. ' ' .. vim.fn.shellescape(file_path))
   else
     -- Auto-detect platform launcher (runs in background)
     local cmd
@@ -26,6 +28,9 @@ local function open_file(file_path)
     vim.fn.system(cmd)
   end
 end
+
+-- Exported for testing (and advanced users who want to call directly).
+M._open_file = open_file
 
 M._state = {
   connected = false,
